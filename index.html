@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Librerías JavaScript · Apuntes interactivos</title>
+  <meta name="description" content="Apuntes interactivos de DAW: canvas-confetti, Notiflix, Chart.js y Day.js con editores para probar en vivo.">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__contenido">
+      <a class="cabecera__logo" href="index.html">Librerías <span>JS</span></a>
+      <nav class="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="confeti.html">Confeti</a></li>
+          <li><a href="alertas.html">Alertas</a></li>
+          <li><a href="graficas.html">Gráficas</a></li>
+          <li><a href="fechas.html">Fechas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenido">
+    <section class="portada">
+      <h1>Librerías JavaScript para el día a día</h1>
+      <p>
+        Cuatro librerías pequeñas, con buena documentación y muy útiles en proyectos reales.
+        En cada página hay una explicación breve y editores en los que puedes cambiar el código y ver el resultado al momento.
+      </p>
+    </section>
+
+    <div class="tarjetas">
+      <article class="tarjeta tema-confeti">
+        <h2>Confeti</h2>
+        <p><strong>canvas-confetti</strong>: lanza confeti para celebrar un logro de la persona usuaria. Una línea de código y listo.</p>
+        <a class="boton" href="confeti.html">Ver apuntes <span class="visualmente-oculto">de confeti</span></a>
+      </article>
+
+      <article class="tarjeta tema-alertas">
+        <h2>Alertas y avisos</h2>
+        <p><strong>Notiflix</strong>: notificaciones, ventanas de alerta, confirmaciones y pantallas de carga que sustituyen a <code>alert()</code>.</p>
+        <a class="boton" href="alertas.html">Ver apuntes <span class="visualmente-oculto">de alertas</span></a>
+      </article>
+
+      <article class="tarjeta tema-graficas">
+        <h2>Gráficas</h2>
+        <p><strong>Chart.js</strong>: gráficas de barras, líneas y tartas animadas, incluso con datos que llegan por Ajax.</p>
+        <a class="boton" href="graficas.html">Ver apuntes <span class="visualmente-oculto">de gráficas</span></a>
+      </article>
+
+      <article class="tarjeta tema-fechas">
+        <h2>Fechas</h2>
+        <p><strong>Day.js</strong>: muestra, suma, resta y compara fechas en español sin pelearte con <code>Date</code>.</p>
+        <a class="boton" href="fechas.html">Ver apuntes <span class="visualmente-oculto">de fechas</span></a>
+      </article>
+    </div>
+
+    <h2>¿Qué es una librería?</h2>
+    <p>
+      Es código que otras personas han escrito y comparten para que no tengamos que programarlo desde cero.
+      Solo tenemos que <strong>enlazarla</strong> (normalmente desde un CDN) y usar las funciones que nos ofrece,
+      siguiendo su <strong>documentación</strong>.
+    </p>
+    <pre><code>&lt;!-- 1. Primero la librería --&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"&gt;&lt;/script&gt;
+
+&lt;!-- 2. Después nuestro código, que ya puede usarla --&gt;
+&lt;script src="js/main.js"&gt;&lt;/script&gt;</code></pre>
+
+    <div class="nota">
+      <p><strong>El orden importa:</strong> si nuestro script va antes que la librería, aparecerá el error
+        <code>confetti is not defined</code> porque la función todavía no existe.</p>
+    </div>
+
+    <h2>Cómo usar los editores</h2>
+    <ul>
+      <li>Cada editor tiene pestañas <strong>HTML</strong>, <strong>CSS</strong> y <strong>JS</strong>. Se abre en la pestaña JS.</li>
+      <li>El resultado se actualiza solo al dejar de escribir. También puedes pulsar <strong>Ejecutar</strong> o <kbd>Ctrl</kbd> + <kbd>Enter</kbd>.</li>
+      <li><strong>Restaurar</strong> devuelve el código original si algo se rompe.</li>
+      <li>Lo que muestres con <code>console.log()</code> y los errores aparecen en la consola, debajo del resultado.</li>
+      <li>Los cambios no se guardan: si quieres conservar tu código, cópialo a tu proyecto.</li>
+    </ul>
+
+    <h2>Reto final</h2>
+    <div class="reto">
+      <p><strong>Mini web de inscripción a un evento de clase</strong>, combinando las cuatro librerías:</p>
+      <ol>
+        <li><strong>Day.js</strong>: muestra la fecha del evento en español y cuántos días faltan.</li>
+        <li><strong>Notiflix</strong>: valida el formulario con avisos y pide confirmación antes de enviarlo.</li>
+        <li><strong>canvas-confetti</strong>: celebra la inscripción (respetando <code>disableForReducedMotion</code>).</li>
+        <li><strong>Chart.js</strong>: muestra una gráfica con el número de inscripciones por grupo, que se actualiza al inscribirse.</li>
+      </ol>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p>Apuntes interactivos de DAW · Librerías JavaScript</p>
+  </footer>
+</body>
+</html>

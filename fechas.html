@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fechas con Day.js · Librerías JS</title>
+  <meta name="description" content="Apuntes interactivos de Day.js: formatear, sumar, comparar y mostrar fechas en español.">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="tema-fechas">
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__contenido">
+      <a class="cabecera__logo" href="index.html">Librerías <span>JS</span></a>
+      <nav class="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="confeti.html">Confeti</a></li>
+          <li><a href="alertas.html">Alertas</a></li>
+          <li><a href="graficas.html">Gráficas</a></li>
+          <li><a href="fechas.html" aria-current="page">Fechas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenido">
+    <section class="portada">
+      <span class="etiqueta-libreria">Day.js · v1.11</span>
+      <h1>Fechas con Day.js</h1>
+      <p>
+        Trabajar con fechas usando solo <code>Date</code> es bastante incómodo. Day.js (¡solo 2&nbsp;kB!) nos permite
+        mostrar, sumar, restar y comparar fechas con métodos muy fáciles de leer, y en español.
+      </p>
+    </section>
+
+    <nav class="indice" aria-labelledby="titulo-indice">
+      <h2 id="titulo-indice">En esta página</h2>
+      <ol>
+        <li><a href="#instalar">Cómo añadirla</a></li>
+        <li><a href="#formatear">Fecha actual y formato</a></li>
+        <li><a href="#espanol">Fechas en español</a></li>
+        <li><a href="#operar">Sumar y restar</a></li>
+        <li><a href="#diferencias">Diferencia entre fechas</a></li>
+        <li><a href="#comparar">Comparar y validar</a></li>
+        <li><a href="#relativo">Tiempo relativo («hace 5 minutos»)</a></li>
+        <li><a href="#reto">Reto</a></li>
+      </ol>
+    </nav>
+
+    <!-- ============================================ -->
+    <h2 id="instalar">1. Cómo añadirla</h2>
+    <p>Añadimos la librería y, si queremos, el idioma español y los <strong>plugins</strong> que necesitemos:</p>
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.13/dayjs.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.13/locale/es.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.13/plugin/relativeTime.js"&gt;&lt;/script&gt;</code></pre>
+
+    <div class="nota">
+      <p>En estos ejemplos usamos mucho <code>console.log()</code>: el resultado aparece en la consola, debajo de cada vista previa.</p>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="formatear">2. Fecha actual y formato</h2>
+    <p>
+      <code>dayjs()</code> crea un objeto con la fecha y hora actuales. También acepta un texto:
+      <code>dayjs('2026-06-20')</code>. Con <code>.format()</code> decidimos cómo mostrarla usando estas «piezas»:
+    </p>
+
+    <table>
+      <thead>
+        <tr><th scope="col">Pieza</th><th scope="col">Significado</th><th scope="col">Ejemplo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>YYYY</code></td><td>Año con 4 cifras</td><td>2026</td></tr>
+        <tr><td><code>MM</code> / <code>M</code></td><td>Mes con 2 cifras / sin cero</td><td>03 / 3</td></tr>
+        <tr><td><code>DD</code> / <code>D</code></td><td>Día del mes con 2 cifras / sin cero</td><td>07 / 7</td></tr>
+        <tr><td><code>HH</code> : <code>mm</code> : <code>ss</code></td><td>Hora (0-23), minutos y segundos</td><td>09:05:30</td></tr>
+        <tr><td><code>dddd</code></td><td>Nombre del día de la semana</td><td>lunes</td></tr>
+        <tr><td><code>MMMM</code></td><td>Nombre del mes</td><td>marzo</td></tr>
+      </tbody>
+    </table>
+
+    <div class="playground" data-libs="dayjs" data-alto="200">
+      <textarea data-lang="html">
+        <p>Hoy es <strong id="hoy"></strong></p>
+      </textarea>
+      <textarea data-lang="css">
+        #hoy { color: #6d28d9; }
+      </textarea>
+      <textarea data-lang="js">
+        const ahora = dayjs();
+
+        console.log(ahora.format('DD/MM/YYYY'));
+        console.log(ahora.format('HH:mm:ss'));
+        console.log(ahora.format('YYYY-MM-DD'));   // formato de los input type="date"
+
+        document.querySelector('#hoy').textContent = ahora.format('DD/MM/YYYY [a las] HH:mm');
+
+        // Fecha concreta
+        const finDeCurso = dayjs('2027-06-18');
+        console.log('Fin de curso:', finDeCurso.format('D/M/YYYY'));
+      </textarea>
+    </div>
+    <p>Lo que va entre corchetes, como <code>[a las]</code>, se escribe tal cual y no se interpreta como pieza.</p>
+
+    <!-- ============================================ -->
+    <h2 id="espanol">3. Fechas en español</h2>
+    <p>Con el archivo del idioma cargado, basta con <code>dayjs.locale('es')</code> para que días y meses salgan en español.</p>
+
+    <div class="playground" data-libs="dayjs" data-alto="200">
+      <textarea data-lang="html">
+        <p id="fecha-larga"></p>
+      </textarea>
+      <textarea data-lang="css">
+        #fecha-larga { font-size: 1.4rem; }
+      </textarea>
+      <textarea data-lang="js">
+        dayjs.locale('es');
+
+        const fechaLarga = dayjs().format('dddd, D [de] MMMM [de] YYYY');
+        document.querySelector('#fecha-larga').textContent = fechaLarga;
+
+        console.log(dayjs('2026-12-25').format('dddd D [de] MMMM'));
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="operar">4. Sumar y restar</h2>
+    <p>
+      <code>.add(cantidad, unidad)</code> y <code>.subtract(cantidad, unidad)</code>. Las unidades más usadas son
+      <code>'day'</code>, <code>'week'</code>, <code>'month'</code>, <code>'year'</code>, <code>'hour'</code> y <code>'minute'</code>.
+    </p>
+
+    <div class="nota">
+      <p><strong>Importante:</strong> los objetos de Day.js son <strong>inmutables</strong>. <code>hoy.add(7, 'day')</code>
+        no cambia <code>hoy</code>: devuelve una fecha nueva que tenemos que guardar en otra variable.</p>
+    </div>
+
+    <div class="playground" data-libs="dayjs" data-alto="220">
+      <textarea data-lang="html">
+        <ul id="lista"></ul>
+      </textarea>
+      <textarea data-lang="css">
+        li { margin-bottom: .3rem; }
+      </textarea>
+      <textarea data-lang="js">
+        dayjs.locale('es');
+
+        const FORMATO = 'dddd D [de] MMMM';
+        const hoy = dayjs();
+
+        const fechas = {
+          'Hoy': hoy,
+          'Dentro de una semana': hoy.add(7, 'day'),
+          'Hace un mes': hoy.subtract(1, 'month'),
+          'Primer día de este mes': hoy.startOf('month'),
+          'Último día de este mes': hoy.endOf('month'),
+        };
+
+        const lista = document.querySelector('#lista');
+
+        Object.entries(fechas).forEach(([texto, fecha]) => {
+          const elemento = document.createElement('li');
+          elemento.textContent = `${texto}: ${fecha.format(FORMATO)}`;
+          lista.append(elemento);
+        });
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="diferencias">5. Diferencia entre fechas</h2>
+    <p>
+      <code>fechaA.diff(fechaB, unidad)</code> devuelve cuántas unidades hay de <code>fechaB</code> a <code>fechaA</code>.
+      Perfecto para calcular edades o cuánto falta para algo. Combinado con un <code>&lt;input type="date"&gt;</code>:
+    </p>
+
+    <div class="playground" data-libs="dayjs" data-alto="260">
+      <textarea data-lang="html">
+        <label for="nacimiento">Fecha de nacimiento</label>
+        <input id="nacimiento" type="date">
+        <p id="resultado" role="status">Elige una fecha</p>
+      </textarea>
+      <textarea data-lang="css">
+        #resultado { font-size: 1.2rem; }
+      </textarea>
+      <textarea data-lang="js">
+        const campoNacimiento = document.querySelector('#nacimiento');
+        const resultado = document.querySelector('#resultado');
+
+        campoNacimiento.addEventListener('change', () => {
+          const nacimiento = dayjs(campoNacimiento.value);
+          const hoy = dayjs();
+
+          const edad = hoy.diff(nacimiento, 'year');
+          const diasVividos = hoy.diff(nacimiento, 'day');
+
+          resultado.textContent = `Tienes ${edad} años y has vivido ${diasVividos} días.`;
+        });
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="comparar">6. Comparar y validar</h2>
+    <p>
+      <code>.isBefore()</code>, <code>.isAfter()</code> e <code>.isSame()</code> devuelven <code>true</code> o <code>false</code>.
+      El segundo parámetro indica con qué precisión comparar (por ejemplo, <code>'day'</code> ignora las horas).
+      <code>.isValid()</code> nos dice si la fecha existe.
+    </p>
+
+    <div class="playground" data-libs="dayjs" data-alto="280">
+      <textarea data-lang="html">
+        <form id="reserva" novalidate>
+          <label for="dia">Día de la reserva</label>
+          <input id="dia" type="date">
+          <button>Reservar</button>
+        </form>
+        <p id="mensaje" role="status"></p>
+      </textarea>
+      <textarea data-lang="css">
+        .error { color: #b91c1c; }
+        .correcto { color: #047857; }
+      </textarea>
+      <textarea data-lang="js">
+        dayjs.locale('es');
+
+        const formulario = document.querySelector('#reserva');
+        const campoDia = document.querySelector('#dia');
+        const mensaje = document.querySelector('#mensaje');
+
+        function mostrarMensaje(texto, tipo) {
+          mensaje.textContent = texto;
+          mensaje.className = tipo;
+        }
+
+        formulario.addEventListener('submit', (evento) => {
+          evento.preventDefault();
+          const diaElegido = dayjs(campoDia.value);
+          const hoy = dayjs();
+
+          if (!diaElegido.isValid()) {
+            mostrarMensaje('Elige una fecha.', 'error');
+          } else if (diaElegido.isBefore(hoy, 'day')) {
+            mostrarMensaje('No puedes reservar en una fecha pasada.', 'error');
+          } else if (diaElegido.isAfter(hoy.add(3, 'month'))) {
+            mostrarMensaje('Solo se puede reservar con 3 meses de antelación como máximo.', 'error');
+          } else {
+            mostrarMensaje(`Reserva confirmada para el ${diaElegido.format('dddd D [de] MMMM')}`, 'correcto');
+          }
+        });
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="relativo">7. Tiempo relativo («hace 5 minutos»)</h2>
+    <p>
+      Day.js es pequeña porque las funciones extra van en <strong>plugins</strong>. Para activar uno usamos
+      <code>dayjs.extend()</code>. El plugin <code>relativeTime</code> añade <code>.fromNow()</code>,
+      el típico «hace 2 horas» de las redes sociales.
+    </p>
+
+    <div class="playground" data-libs="dayjs" data-alto="260">
+      <textarea data-lang="html">
+        <ul id="comentarios"></ul>
+      </textarea>
+      <textarea data-lang="css">
+        ul { list-style: none; padding: 0; }
+        li { padding: .6rem; border-bottom: 1px solid #eee; }
+        small { color: #6b7280; }
+      </textarea>
+      <textarea data-lang="js">
+        dayjs.extend(window.dayjs_plugin_relativeTime);
+        dayjs.locale('es');
+
+        const COMENTARIOS = [
+          { texto: '¡Qué buen ejercicio!', fecha: dayjs().subtract(30, 'second') },
+          { texto: 'Me ha salido a la primera', fecha: dayjs().subtract(5, 'minute') },
+          { texto: '¿Alguien ha hecho el reto?', fecha: dayjs().subtract(2, 'hour') },
+          { texto: 'Mañana lo repasamos', fecha: dayjs().subtract(3, 'day') },
+        ];
+
+        const lista = document.querySelector('#comentarios');
+
+        COMENTARIOS.forEach((comentario) => {
+          const elemento = document.createElement('li');
+          elemento.innerHTML = `${comentario.texto} <small>· ${comentario.fecha.fromNow()}</small>`;
+          lista.append(elemento);
+        });
+
+        console.log('Examen:', dayjs().add(10, 'day').fromNow());
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="reto">8. Reto</h2>
+    <div class="reto">
+      <p><strong>Cuenta atrás para las vacaciones</strong></p>
+      <ol>
+        <li>Guarda en una constante la fecha de inicio de las vacaciones.</li>
+        <li>Muestra la fecha en español con formato largo («viernes, 18 de junio de 2027»).</li>
+        <li>Calcula los días, horas y minutos que faltan con <code>diff()</code> (pista: el resto <code>%</code> te ayudará).</li>
+        <li>Actualiza el contador cada segundo con <code>setInterval()</code>.</li>
+        <li>Extra: cuando llegue el día, muestra «¡Felices vacaciones!» (¿y si añades confeti?).</li>
+      </ol>
+    </div>
+
+    <div class="playground" data-libs="dayjs confeti" data-alto="260">
+      <textarea data-lang="html">
+        <h3>Faltan...</h3>
+        <p id="contador"></p>
+      </textarea>
+      <textarea data-lang="css">
+        /* Tus estilos */
+      </textarea>
+      <textarea data-lang="js">
+        dayjs.locale('es');
+
+        const INICIO_VACACIONES = dayjs('2027-06-18');
+        const contador = document.querySelector('#contador');
+
+        // ¡A por ello!
+      </textarea>
+    </div>
+
+    <p class="fuentes">Documentación oficial: <a href="https://day.js.org/docs/es-ES/installation/installation">day.js.org (en español)</a>
+      · Lista de plugins: <a href="https://day.js.org/docs/en/plugin/plugin">day.js.org/docs/en/plugin</a></p>
+  </main>
+
+  <footer class="pie">
+    <p>Apuntes interactivos de DAW · Librerías JavaScript</p>
+  </footer>
+
+  <script src="js/editor.js"></script>
+</body>
+</html>

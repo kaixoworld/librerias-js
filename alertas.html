@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alertas y avisos con Notiflix · Librerías JS</title>
+  <meta name="description" content="Apuntes interactivos de Notiflix: notificaciones, ventanas de alerta, confirmaciones y cargas.">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="tema-alertas">
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__contenido">
+      <a class="cabecera__logo" href="index.html">Librerías <span>JS</span></a>
+      <nav class="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="confeti.html">Confeti</a></li>
+          <li><a href="alertas.html" aria-current="page">Alertas</a></li>
+          <li><a href="graficas.html">Gráficas</a></li>
+          <li><a href="fechas.html">Fechas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenido">
+    <section class="portada">
+      <span class="etiqueta-libreria">Notiflix · v3.2</span>
+      <h1>Alertas y avisos con Notiflix</h1>
+      <p>
+        Notiflix sustituye a los feos <code>alert()</code> y <code>confirm()</code> del navegador por ventanas y avisos
+        bonitos, sin dependencias. Trae cinco módulos: <strong>Notify</strong> (avisos pequeños),
+        <strong>Report</strong> (ventana de alerta), <strong>Confirm</strong> (preguntar), <strong>Loading</strong>
+        y <strong>Block</strong> (indicadores de carga).
+      </p>
+    </section>
+
+    <nav class="indice" aria-labelledby="titulo-indice">
+      <h2 id="titulo-indice">En esta página</h2>
+      <ol>
+        <li><a href="#instalar">Cómo añadirla</a></li>
+        <li><a href="#notify">Notify: avisos pequeños</a></li>
+        <li><a href="#report">Report: ventana de alerta</a></li>
+        <li><a href="#confirm">Confirm: pedir confirmación</a></li>
+        <li><a href="#prompt">Confirm.prompt: pedir un dato</a></li>
+        <li><a href="#loading">Loading y Block: mientras carga</a></li>
+        <li><a href="#personalizar">Personalizar el aspecto</a></li>
+        <li><a href="#reto">Reto</a></li>
+      </ol>
+    </nav>
+
+    <!-- ============================================ -->
+    <h2 id="instalar">1. Cómo añadirla</h2>
+    <p>La versión «aio» (<em>all in one</em>) incluye el JavaScript y el CSS en un único archivo:</p>
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/notiflix@3.2.8/dist/notiflix-aio-3.2.8.min.js"&gt;&lt;/script&gt;</code></pre>
+    <p>Todo cuelga del objeto global <code>Notiflix</code>: <code>Notiflix.Notify</code>, <code>Notiflix.Report</code>, etc.</p>
+
+    <div class="nota">
+      <p><strong>¿Por qué no usar <code>alert()</code>?</strong> Porque bloquea la página, no se puede personalizar
+        y cada navegador lo muestra de una forma distinta. Las ventanas de Notiflix encajan con el diseño de nuestra web.</p>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="notify">2. Notify: avisos pequeños</h2>
+    <p>
+      Muestran un mensaje en una esquina que desaparece solo a los pocos segundos. Hay cuatro tipos:
+      <code>success</code>, <code>failure</code>, <code>warning</code> e <code>info</code>.
+    </p>
+
+    <div class="playground" data-libs="notiflix" data-alto="260">
+      <textarea data-lang="html">
+        <button id="exito">Éxito</button>
+        <button id="error">Error</button>
+        <button id="aviso">Aviso</button>
+        <button id="info">Información</button>
+      </textarea>
+      <textarea data-lang="css">
+        body { padding-top: 5rem; text-align: center; }
+      </textarea>
+      <textarea data-lang="js">
+        document.querySelector('#exito').addEventListener('click', () => {
+          Notiflix.Notify.success('Datos guardados correctamente');
+        });
+
+        document.querySelector('#error').addEventListener('click', () => {
+          Notiflix.Notify.failure('No se ha podido conectar con el servidor');
+        });
+
+        document.querySelector('#aviso').addEventListener('click', () => {
+          Notiflix.Notify.warning('Revisa el campo del correo');
+        });
+
+        document.querySelector('#info').addEventListener('click', () => {
+          Notiflix.Notify.info('Tienes 3 mensajes nuevos');
+        });
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="report">3. Report: ventana de alerta</h2>
+    <p>Es la alternativa a <code>alert()</code>. Recibe, en este orden:</p>
+    <ol>
+      <li>el <strong>título</strong>,</li>
+      <li>el <strong>mensaje</strong>,</li>
+      <li>el <strong>texto del botón</strong>,</li>
+      <li>y, opcionalmente, una <strong>función</strong> que se ejecuta al cerrar la ventana.</li>
+    </ol>
+
+    <div class="playground" data-libs="notiflix" data-alto="380">
+      <textarea data-lang="html">
+        <button id="inscribir">Completar inscripción</button>
+        <p id="estado">Estado: pendiente</p>
+      </textarea>
+      <textarea data-lang="css">
+        body { text-align: center; padding-top: 2rem; }
+      </textarea>
+      <textarea data-lang="js">
+        const estado = document.querySelector('#estado');
+
+        document.querySelector('#inscribir').addEventListener('click', () => {
+          Notiflix.Report.success(
+            '¡Inscripción completada!',
+            'Te hemos enviado un correo con todos los detalles.',
+            'Entendido',
+            () => {
+              estado.textContent = 'Estado: inscripción confirmada';
+              console.log('La persona usuaria ha cerrado la ventana');
+            }
+          );
+        });
+
+        // Prueba a cambiar success por failure, warning o info
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="confirm">4. Confirm: pedir confirmación</h2>
+    <p>
+      Alternativa a <code>confirm()</code>. Muy útil antes de una acción que no se puede deshacer, como borrar.
+      Recibe: título, pregunta, texto del botón «sí», texto del botón «no»,
+      función si acepta y función si cancela.
+    </p>
+
+    <div class="playground" data-libs="notiflix" data-alto="380">
+      <textarea data-lang="html">
+        <h3>Mis tareas</h3>
+        <ul>
+          <li>Repasar el DOM <button class="borrar">Borrar</button></li>
+          <li>Entregar la práctica <button class="borrar">Borrar</button></li>
+          <li>Estudiar Ajax <button class="borrar">Borrar</button></li>
+        </ul>
+      </textarea>
+      <textarea data-lang="css">
+        li { margin-bottom: .5rem; }
+        .borrar { background: #dc2626; padding: .2rem .6rem; font-size: .85rem; }
+      </textarea>
+      <textarea data-lang="js">
+        const botonesBorrar = document.querySelectorAll('.borrar');
+
+        botonesBorrar.forEach((boton) => {
+          boton.addEventListener('click', () => {
+            const tarea = boton.closest('li');
+            const nombreTarea = tarea.firstChild.textContent.trim();
+
+            Notiflix.Confirm.show(
+              'Borrar tarea',
+              `¿Seguro que quieres borrar «${nombreTarea}»?`,
+              'Sí, borrar',
+              'Cancelar',
+              () => {
+                tarea.remove();
+                Notiflix.Notify.success('Tarea borrada');
+              },
+              () => {
+                Notiflix.Notify.info('No se ha borrado nada');
+              }
+            );
+          });
+        });
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="prompt">5. Confirm.prompt: pedir un dato</h2>
+    <p>
+      Alternativa a <code>prompt()</code>. Muestra un campo de texto y nos pasa <strong>la respuesta</strong>
+      como parámetro de la función. El tercer argumento es el valor que aparece escrito al principio.
+    </p>
+
+    <div class="playground" data-libs="notiflix" data-alto="340">
+      <textarea data-lang="html">
+        <button id="preguntar">Saludar</button>
+        <p id="saludo"></p>
+      </textarea>
+      <textarea data-lang="css">
+        body { text-align: center; padding-top: 2rem; }
+        #saludo { font-size: 1.5rem; }
+      </textarea>
+      <textarea data-lang="js">
+        const saludo = document.querySelector('#saludo');
+
+        document.querySelector('#preguntar').addEventListener('click', () => {
+          Notiflix.Confirm.prompt(
+            'Te damos la bienvenida',
+            '¿Cómo te llamas?',
+            '',                 // valor inicial del campo
+            'Aceptar',
+            'Cancelar',
+            (respuesta) => {
+              saludo.textContent = `¡Hola, ${respuesta}!`;
+            },
+            () => {
+              saludo.textContent = 'Sin nombre, sin problema';
+            }
+          );
+        });
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="loading">6. Loading y Block: mientras carga</h2>
+    <p>
+      <code>Notiflix.Loading</code> cubre <strong>toda la página</strong> con un indicador de carga;
+      <code>Notiflix.Block</code> solo bloquea <strong>un elemento</strong> concreto.
+      Ambos se quitan con <code>.remove()</code>. Encajan perfectamente con una petición Ajax:
+    </p>
+
+    <div class="playground" data-libs="notiflix" data-alto="380">
+      <textarea data-lang="html">
+        <button id="cargar">Cargar personas (Ajax)</button>
+        <div id="tarjeta" class="tarjeta">
+          <ul id="lista"><li>Todavía no hay datos</li></ul>
+        </div>
+      </textarea>
+      <textarea data-lang="css">
+        .tarjeta {
+          margin-top: 1rem;
+          padding: 1rem;
+          border: 1px solid #ddd;
+          border-radius: .75rem;
+          min-height: 150px;
+        }
+      </textarea>
+      <textarea data-lang="js">
+        const URL_PERSONAS = 'https://jsonplaceholder.typicode.com/users';
+        const lista = document.querySelector('#lista');
+
+        async function cargarPersonas() {
+          Notiflix.Block.standard('#tarjeta', 'Pidiendo datos al servidor...');
+          // Prueba también: Notiflix.Loading.standard('Cargando...');
+
+          try {
+            const respuesta = await fetch(URL_PERSONAS);
+            const personas = await respuesta.json();
+
+            lista.innerHTML = '';
+            personas.forEach((persona) => {
+              const elemento = document.createElement('li');
+              elemento.textContent = `${persona.name} (${persona.email})`;
+              lista.append(elemento);
+            });
+
+            Notiflix.Notify.success(`${personas.length} personas cargadas`);
+          } catch (error) {
+            Notiflix.Report.failure('Error de conexión', 'Inténtalo de nuevo más tarde.', 'Vale');
+          } finally {
+            Notiflix.Block.remove('#tarjeta');
+          }
+        }
+
+        document.querySelector('#cargar').addEventListener('click', cargarPersonas);
+      </textarea>
+    </div>
+
+    <p>Tipos de animación disponibles: <code>standard</code>, <code>hourglass</code>, <code>circle</code>,
+      <code>arrows</code>, <code>dots</code> y <code>pulse</code>. ¡Pruébalos en el ejemplo!</p>
+
+    <!-- ============================================ -->
+    <h2 id="personalizar">7. Personalizar el aspecto</h2>
+    <p>
+      Cada módulo tiene un método <code>init()</code> que recibe un objeto de opciones. Lo llamamos
+      <strong>una sola vez</strong> al principio y afecta a todos los avisos que vengan después.
+    </p>
+
+    <div class="playground" data-libs="notiflix" data-alto="380">
+      <textarea data-lang="html">
+        <button id="avisar">Aviso personalizado</button>
+        <button id="confirmar">Confirmación personalizada</button>
+      </textarea>
+      <textarea data-lang="css">
+        body { text-align: center; padding-top: 6rem; }
+      </textarea>
+      <textarea data-lang="js">
+        const COLOR_MARCA = '#6d28d9';
+
+        Notiflix.Notify.init({
+          position: 'center-top',   // right-top, left-bottom, center-center...
+          timeout: 2500,            // milisegundos visibles
+          clickToClose: true,       // se cierra al hacer clic
+          fontFamily: 'inherit',
+          success: { background: COLOR_MARCA },
+        });
+
+        Notiflix.Confirm.init({
+          titleColor: COLOR_MARCA,
+          okButtonBackground: COLOR_MARCA,
+          borderRadius: '12px',
+        });
+
+        document.querySelector('#avisar').addEventListener('click', () => {
+          Notiflix.Notify.success('¡Con los colores de nuestra web!');
+        });
+
+        document.querySelector('#confirmar').addEventListener('click', () => {
+          Notiflix.Confirm.show('Pregunta', '¿Te gusta este color?', 'Sí', 'No');
+        });
+      </textarea>
+    </div>
+
+    <div class="ux">
+      <p><strong>Buenas prácticas de UX:</strong></p>
+      <ul>
+        <li>Usa <strong>Notify</strong> para informar de algo que ya ha pasado; <strong>Confirm</strong> solo para acciones importantes o irreversibles.</li>
+        <li>No abuses de las ventanas: interrumpen a la persona usuaria.</li>
+        <li>No confíes solo en el color: el texto del mensaje tiene que entenderse por sí solo.</li>
+        <li>Escribe botones que digan lo que hacen («Sí, borrar») en lugar de un simple «Aceptar».</li>
+      </ul>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="reto">8. Reto</h2>
+    <div class="reto">
+      <p><strong>Lista de la compra con avisos</strong></p>
+      <ol>
+        <li>Un campo de texto y un botón «Añadir». Al añadir un producto, muestra un <code>Notify.success</code>.</li>
+        <li>Si el campo está vacío, muestra un <code>Notify.warning</code> y no añadas nada.</li>
+        <li>Cada producto tiene un botón «Quitar» que pide confirmación con <code>Confirm.show</code>.</li>
+        <li>Un botón «Vaciar lista» que, tras confirmar, borra todo y muestra un <code>Report.info</code>.</li>
+        <li>Extra: personaliza los colores con <code>init()</code>.</li>
+      </ol>
+    </div>
+
+    <div class="playground" data-libs="notiflix" data-alto="380">
+      <textarea data-lang="html">
+        <input id="producto" placeholder="Ej.: pan">
+        <button id="anadir">Añadir</button>
+        <ul id="compra"></ul>
+      </textarea>
+      <textarea data-lang="css">
+        /* Tus estilos */
+      </textarea>
+      <textarea data-lang="js">
+        const campoProducto = document.querySelector('#producto');
+        const listaCompra = document.querySelector('#compra');
+
+        // ¡A por ello!
+      </textarea>
+    </div>
+
+    <p class="fuentes">Documentación oficial: <a href="https://notiflix.github.io/documentation">notiflix.github.io/documentation</a>
+      · Demos de cada módulo: <a href="https://notiflix.github.io/">notiflix.github.io</a></p>
+  </main>
+
+  <footer class="pie">
+    <p>Apuntes interactivos de DAW · Librerías JavaScript</p>
+  </footer>
+
+  <script src="js/editor.js"></script>
+</body>
+</html>

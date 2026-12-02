@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confeti con canvas-confetti · Librerías JS</title>
+  <meta name="description" content="Apuntes interactivos de canvas-confetti con ejemplos para probar en vivo.">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="tema-confeti">
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__contenido">
+      <a class="cabecera__logo" href="index.html">Librerías <span>JS</span></a>
+      <nav class="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="confeti.html" aria-current="page">Confeti</a></li>
+          <li><a href="alertas.html">Alertas</a></li>
+          <li><a href="graficas.html">Gráficas</a></li>
+          <li><a href="fechas.html">Fechas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenido">
+    <section class="portada">
+      <span class="etiqueta-libreria">canvas-confetti · v1.9</span>
+      <h1>Confeti con canvas-confetti</h1>
+      <p>
+        Una librería pequeñita que lanza confeti sobre la página con una sola línea de código.
+        Ideal para celebrar que alguien ha completado un formulario, superado un test o terminado una compra.
+      </p>
+    </section>
+
+    <nav class="indice" aria-labelledby="titulo-indice">
+      <h2 id="titulo-indice">En esta página</h2>
+      <ol>
+        <li><a href="#instalar">Cómo añadirla</a></li>
+        <li><a href="#primer-disparo">Primer disparo</a></li>
+        <li><a href="#opciones">Personalizar con opciones</a></li>
+        <li><a href="#clic">Confeti donde haces clic</a></li>
+        <li><a href="#canones">Cañones laterales</a></li>
+        <li><a href="#formas">Formas y emojis</a></li>
+        <li><a href="#accesibilidad">Accesibilidad</a></li>
+        <li><a href="#reto">Reto</a></li>
+      </ol>
+    </nav>
+
+    <!-- ============================================ -->
+    <h2 id="instalar">1. Cómo añadirla</h2>
+    <p>Solo hay que enlazar el script desde un CDN, antes de nuestro propio código:</p>
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"&gt;&lt;/script&gt;
+&lt;script src="js/main.js"&gt;&lt;/script&gt;</code></pre>
+    <p>A partir de ahí tenemos disponible la función global <code>confetti()</code>.</p>
+
+    <div class="nota">
+      <p><strong>¿Cómo funcionan los editores?</strong> Cambia el código y el resultado se actualiza solo.
+        También puedes pulsar <strong>Ejecutar</strong> (o <kbd>Ctrl</kbd> + <kbd>Enter</kbd>).
+        Si algo se rompe, <strong>Restaurar</strong> lo deja como estaba. Lo que escribas con
+        <code>console.log()</code> aparece debajo del resultado.</p>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="primer-disparo">2. Primer disparo</h2>
+    <p>Llamamos a <code>confetti()</code> dentro de un evento <code>click</code>. Sin opciones, usa los valores por defecto.</p>
+
+    <div class="playground" data-libs="confeti" data-alto="260">
+      <textarea data-lang="html">
+        <button id="boton">¡Celebrar!</button>
+      </textarea>
+      <textarea data-lang="css">
+        body {
+          display: grid;
+          place-items: center;
+          min-height: 220px;
+        }
+      </textarea>
+      <textarea data-lang="js">
+        const boton = document.querySelector('#boton');
+
+        boton.addEventListener('click', () => {
+          confetti();
+        });
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="opciones">3. Personalizar con opciones</h2>
+    <p>A <code>confetti()</code> le podemos pasar un <strong>objeto</strong> con opciones. Solo hace falta escribir las que queramos cambiar.</p>
+
+    <table>
+      <thead>
+        <tr><th scope="col">Opción</th><th scope="col">Qué hace</th><th scope="col">Por defecto</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>particleCount</code></td><td>Cantidad de trocitos de confeti</td><td><code>50</code></td></tr>
+        <tr><td><code>spread</code></td><td>Apertura del disparo, en grados</td><td><code>45</code></td></tr>
+        <tr><td><code>angle</code></td><td>Dirección del disparo (90 = hacia arriba)</td><td><code>90</code></td></tr>
+        <tr><td><code>startVelocity</code></td><td>Velocidad inicial</td><td><code>45</code></td></tr>
+        <tr><td><code>gravity</code></td><td>Lo rápido que cae</td><td><code>1</code></td></tr>
+        <tr><td><code>origin</code></td><td>Punto de salida: <code>x</code> e <code>y</code> entre 0 y 1</td><td><code>{ x: 0.5, y: 0.5 }</code></td></tr>
+        <tr><td><code>colors</code></td><td>Array de colores en hexadecimal</td><td>Variado</td></tr>
+        <tr><td><code>scalar</code></td><td>Tamaño de cada trocito</td><td><code>1</code></td></tr>
+      </tbody>
+    </table>
+
+    <div class="playground" data-libs="confeti" data-alto="280">
+      <textarea data-lang="html">
+        <button id="boton">Confeti morado</button>
+      </textarea>
+      <textarea data-lang="css">
+        body {
+          display: grid;
+          place-items: center;
+          min-height: 240px;
+        }
+      </textarea>
+      <textarea data-lang="js">
+        const COLORES = ['#6d28d9', '#a78bfa', '#f59e0b'];
+        const boton = document.querySelector('#boton');
+
+        boton.addEventListener('click', () => {
+          confetti({
+            particleCount: 150,           // muchos trocitos
+            spread: 100,                  // disparo muy abierto
+            origin: { x: 0.5, y: 0.8 },   // sale desde abajo
+            colors: COLORES,
+          });
+        });
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="clic">4. Confeti donde haces clic</h2>
+    <p>
+      El objeto <code>evento</code> nos dice dónde se ha hecho clic (<code>clientX</code> y <code>clientY</code>, en píxeles).
+      Como <code>origin</code> trabaja de 0 a 1, dividimos entre el ancho y el alto de la ventana.
+    </p>
+
+    <div class="playground" data-libs="confeti" data-alto="280">
+      <textarea data-lang="html">
+        <p>Haz clic en cualquier punto de este recuadro</p>
+      </textarea>
+      <textarea data-lang="css">
+        html, body { height: 100%; margin: 0; }
+        body { padding: 1rem; cursor: crosshair; }
+      </textarea>
+      <textarea data-lang="js">
+        document.addEventListener('click', (evento) => {
+          const x = evento.clientX / window.innerWidth;
+          const y = evento.clientY / window.innerHeight;
+
+          console.log(`Clic en x=${x.toFixed(2)}, y=${y.toFixed(2)}`);
+
+          confetti({
+            particleCount: 60,
+            spread: 70,
+            origin: { x, y },
+          });
+        });
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="canones">5. Cañones laterales</h2>
+    <p>
+      Si lanzamos pocos trocitos muchas veces seguidas conseguimos un efecto continuo.
+      Usamos <code>requestAnimationFrame()</code> para repetir la función en cada fotograma hasta que pase el tiempo indicado.
+      Con <code>angle</code> apuntamos cada cañón hacia el centro.
+    </p>
+
+    <div class="playground" data-libs="confeti" data-alto="280">
+      <textarea data-lang="html">
+        <button id="boton">¡Fiesta de 3 segundos!</button>
+      </textarea>
+      <textarea data-lang="css">
+        body {
+          display: grid;
+          place-items: center;
+          min-height: 240px;
+        }
+      </textarea>
+      <textarea data-lang="js">
+        const DURACION_MS = 3000;
+        const boton = document.querySelector('#boton');
+
+        function lanzarDesdeLosLados(momentoFinal) {
+          confetti({ particleCount: 4, angle: 60, spread: 55, origin: { x: 0 } });   // izquierda
+          confetti({ particleCount: 4, angle: 120, spread: 55, origin: { x: 1 } });  // derecha
+
+          if (Date.now() < momentoFinal) {
+            requestAnimationFrame(() => lanzarDesdeLosLados(momentoFinal));
+          }
+        }
+
+        boton.addEventListener('click', () => {
+          lanzarDesdeLosLados(Date.now() + DURACION_MS);
+        });
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="formas">6. Formas y emojis</h2>
+    <p>
+      La opción <code>shapes</code> acepta <code>'square'</code>, <code>'circle'</code> y <code>'star'</code>.
+      Además, <code>confetti.shapeFromText()</code> convierte cualquier emoji en una forma de confeti.
+    </p>
+
+    <div class="playground" data-libs="confeti" data-alto="280">
+      <textarea data-lang="html">
+        <button id="estrellas">Estrellas</button>
+        <button id="graduacion">Graduación</button>
+      </textarea>
+      <textarea data-lang="css">
+        body {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 240px;
+        }
+      </textarea>
+      <textarea data-lang="js">
+        const birrete = confetti.shapeFromText({ text: '🎓', scalar: 2 });
+
+        document.querySelector('#estrellas').addEventListener('click', () => {
+          confetti({
+            shapes: ['star'],
+            colors: ['#facc15', '#f59e0b'],
+            particleCount: 60,
+            scalar: 1.4,
+          });
+        });
+
+        document.querySelector('#graduacion').addEventListener('click', () => {
+          confetti({
+            shapes: [birrete],
+            scalar: 2,          // mismo tamaño que al crear la forma
+            particleCount: 30,
+            spread: 100,
+          });
+        });
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="accesibilidad">7. Accesibilidad: respetar a quien prefiere menos movimiento</h2>
+    <div class="ux">
+      <p>
+        Hay personas a las que las animaciones les producen mareo o les distraen, y lo indican en su sistema operativo
+        con la preferencia <strong>«reducir movimiento»</strong>. Con <code>disableForReducedMotion: true</code>
+        la librería no lanza el confeti a esas personas. ¡Debería ser nuestra opción por defecto!
+      </p>
+    </div>
+    <p>Además, <code>confetti.reset()</code> detiene y borra todo el confeti al momento.</p>
+
+    <div class="playground" data-libs="confeti" data-alto="280">
+      <textarea data-lang="html">
+        <button id="lanzar">Lanzar (accesible)</button>
+        <button id="parar">Parar</button>
+        <p id="aviso" role="status"></p>
+      </textarea>
+      <textarea data-lang="css">
+        body { text-align: center; padding-top: 3rem; }
+      </textarea>
+      <textarea data-lang="js">
+        const aviso = document.querySelector('#aviso');
+        const prefiereMenosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (prefiereMenosMovimiento) {
+          aviso.textContent = 'Tu sistema pide reducir el movimiento: no verás confeti';
+        }
+
+        document.querySelector('#lanzar').addEventListener('click', () => {
+          confetti({
+            particleCount: 200,
+            spread: 160,
+            disableForReducedMotion: true,
+          });
+        });
+
+        document.querySelector('#parar').addEventListener('click', () => {
+          confetti.reset();
+        });
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="reto">8. Reto</h2>
+    <div class="reto">
+      <p><strong>Formulario de inscripción con celebración</strong></p>
+      <ol>
+        <li>Crea un formulario con nombre, correo y una casilla «Acepto las normas».</li>
+        <li>Al enviarlo (<code>submit</code>), evita que se recargue la página con <code>preventDefault()</code>.</li>
+        <li>Si falta algún dato, muestra un mensaje de error en un <code>&lt;p&gt;</code> y <strong>no</strong> lances confeti.</li>
+        <li>Si todo está bien, lanza confeti desde el botón de enviar (pista: <code>getBoundingClientRect()</code>).</li>
+        <li>Extra: usa <code>disableForReducedMotion</code> y muestra un mensaje de éxito igualmente.</li>
+      </ol>
+    </div>
+
+    <div class="playground" data-libs="confeti" data-alto="320">
+      <textarea data-lang="html">
+        <form id="formulario" novalidate>
+          <!-- Escribe aquí tu formulario -->
+        </form>
+      </textarea>
+      <textarea data-lang="css">
+        /* Tus estilos */
+      </textarea>
+      <textarea data-lang="js">
+        const formulario = document.querySelector('#formulario');
+
+        // ¡A por ello!
+      </textarea>
+    </div>
+
+    <p class="fuentes">Documentación oficial: <a href="https://github.com/catdad/canvas-confetti">github.com/catdad/canvas-confetti</a>
+      · Demo con todas las opciones: <a href="https://catdad.github.io/canvas-confetti/">catdad.github.io/canvas-confetti</a></p>
+  </main>
+
+  <footer class="pie">
+    <p>Apuntes interactivos de DAW · Librerías JavaScript</p>
+  </footer>
+
+  <script src="js/editor.js"></script>
+</body>
+</html>

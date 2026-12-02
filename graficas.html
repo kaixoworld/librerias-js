@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gráficas con Chart.js · Librerías JS</title>
+  <meta name="description" content="Apuntes interactivos de Chart.js: gráficas de barras, líneas y tartas con datos en vivo y Ajax.">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="tema-graficas">
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__contenido">
+      <a class="cabecera__logo" href="index.html">Librerías <span>JS</span></a>
+      <nav class="menu" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="confeti.html">Confeti</a></li>
+          <li><a href="alertas.html">Alertas</a></li>
+          <li><a href="graficas.html" aria-current="page">Gráficas</a></li>
+          <li><a href="fechas.html">Fechas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenido">
+    <section class="portada">
+      <span class="etiqueta-libreria">Chart.js · v4</span>
+      <h1>Gráficas con Chart.js</h1>
+      <p>
+        Chart.js dibuja gráficas de barras, líneas, tartas, rosquillas… dentro de un <code>&lt;canvas&gt;</code>.
+        Son animadas, se adaptan al tamaño de la pantalla y muestran información al pasar el ratón.
+      </p>
+    </section>
+
+    <nav class="indice" aria-labelledby="titulo-indice">
+      <h2 id="titulo-indice">En esta página</h2>
+      <ol>
+        <li><a href="#instalar">Cómo añadirla</a></li>
+        <li><a href="#primera">Primera gráfica</a></li>
+        <li><a href="#tipos">Tipos de gráfica</a></li>
+        <li><a href="#opciones">Varias series y opciones</a></li>
+        <li><a href="#actualizar">Actualizar datos en vivo</a></li>
+        <li><a href="#ajax">Datos desde un servidor (Ajax)</a></li>
+        <li><a href="#reto">Reto</a></li>
+      </ol>
+    </nav>
+
+    <!-- ============================================ -->
+    <h2 id="instalar">1. Cómo añadirla</h2>
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js@4"&gt;&lt;/script&gt;</code></pre>
+    <p>En el HTML necesitamos un <code>&lt;canvas&gt;</code>, que es donde se dibujará la gráfica.
+      Lo metemos dentro de un <code>&lt;div&gt;</code> para controlar su tamaño:</p>
+    <pre><code>&lt;div class="grafica"&gt;
+  &lt;canvas id="grafica"&gt;&lt;/canvas&gt;
+&lt;/div&gt;</code></pre>
+
+    <!-- ============================================ -->
+    <h2 id="primera">2. Primera gráfica</h2>
+    <p>Creamos la gráfica con <code>new Chart(lienzo, configuracion)</code>. La configuración tiene tres partes:</p>
+    <ul>
+      <li><code>type</code>: el tipo de gráfica (<code>'bar'</code>, <code>'line'</code>, <code>'pie'</code>…).</li>
+      <li><code>data</code>: las etiquetas (<code>labels</code>) y una o varias series de datos (<code>datasets</code>).</li>
+      <li><code>options</code> (opcional): título, leyenda, ejes…</li>
+    </ul>
+
+    <div class="playground" data-libs="chartjs" data-alto="300">
+      <textarea data-lang="html">
+        <div class="grafica">
+          <canvas id="grafica" role="img"
+            aria-label="Gráfica de barras con las horas de estudio de cada asignatura"></canvas>
+        </div>
+      </textarea>
+      <textarea data-lang="css">
+        /* .grafica ya tiene un ancho máximo de 420px */
+      </textarea>
+      <textarea data-lang="js">
+        const lienzo = document.querySelector('#grafica');
+
+        new Chart(lienzo, {
+          type: 'bar',
+          data: {
+            labels: ['HTML', 'CSS', 'JavaScript', 'PHP', 'SQL'],
+            datasets: [{
+              label: 'Horas de estudio',
+              data: [12, 19, 8, 5, 7],
+            }],
+          },
+        });
+      </textarea>
+    </div>
+
+    <div class="ux">
+      <p><strong>Accesibilidad:</strong> un <code>&lt;canvas&gt;</code> es solo un dibujo, y los lectores de pantalla no pueden «leerlo».
+        Por eso le añadimos <code>role="img"</code> y un <code>aria-label</code> que resuma lo que muestra.
+        Si los datos son importantes, ofrece también una tabla con ellos.</p>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="tipos">3. Tipos de gráfica</h2>
+    <p>
+      Con los mismos datos podemos dibujar gráficas distintas cambiando solo <code>type</code>.
+      Para cambiar de tipo hay que <strong>destruir</strong> la gráfica anterior con <code>.destroy()</code> y crear otra nueva.
+    </p>
+
+    <div class="playground" data-libs="chartjs" data-alto="520">
+      <textarea data-lang="html">
+        <label for="tipo">Tipo de gráfica</label>
+        <select id="tipo">
+          <option value="bar">Barras (bar)</option>
+          <option value="line">Líneas (line)</option>
+          <option value="pie">Tarta (pie)</option>
+          <option value="doughnut">Rosquilla (doughnut)</option>
+          <option value="polarArea">Área polar (polarArea)</option>
+        </select>
+
+        <div class="grafica">
+          <canvas id="grafica" role="img" aria-label="Medio de transporte del alumnado"></canvas>
+        </div>
+      </textarea>
+      <textarea data-lang="css">
+        .grafica { margin-top: 1rem; }
+      </textarea>
+      <textarea data-lang="js">
+        const lienzo = document.querySelector('#grafica');
+        const selectorTipo = document.querySelector('#tipo');
+        let grafica = null;
+
+        function crearDatos() {
+          return {
+            labels: ['Andando', 'Bus', 'Bici', 'Coche', 'Tren'],
+            datasets: [{
+              label: 'Personas',
+              data: [9, 7, 3, 5, 4],
+            }],
+          };
+        }
+
+        function dibujarGrafica(tipo) {
+          if (grafica) {
+            grafica.destroy();
+          }
+          grafica = new Chart(lienzo, { type: tipo, data: crearDatos() });
+        }
+
+        selectorTipo.addEventListener('change', () => {
+          dibujarGrafica(selectorTipo.value);
+        });
+
+        dibujarGrafica(selectorTipo.value);
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="opciones">4. Varias series y opciones</h2>
+    <p>
+      Cada objeto de <code>datasets</code> es una serie con sus propios colores.
+      En <code>options</code> añadimos un título, movemos la leyenda y fijamos el eje Y de 0 a 10.
+    </p>
+
+    <div class="playground" data-libs="chartjs" data-alto="320">
+      <textarea data-lang="html">
+        <div class="grafica">
+          <canvas id="grafica" role="img" aria-label="Evolución de la nota media de dos grupos"></canvas>
+        </div>
+      </textarea>
+      <textarea data-lang="css">
+        .grafica { max-width: 520px; }
+      </textarea>
+      <textarea data-lang="js">
+        const lienzo = document.querySelector('#grafica');
+
+        new Chart(lienzo, {
+          type: 'line',
+          data: {
+            labels: ['Sep', 'Oct', 'Nov', 'Dic', 'Ene', 'Feb'],
+            datasets: [
+              {
+                label: 'Grupo A',
+                data: [6.1, 6.5, 7, 6.8, 7.4, 7.9],
+                borderColor: '#6d28d9',
+                backgroundColor: '#6d28d9',
+                tension: 0.3,          // curva las líneas
+              },
+              {
+                label: 'Grupo B',
+                data: [5.2, 5.9, 6.3, 7.1, 6.9, 7.5],
+                borderColor: '#f59e0b',
+                backgroundColor: '#f59e0b',
+                tension: 0.3,
+              },
+            ],
+          },
+          options: {
+            plugins: {
+              title: { display: true, text: 'Nota media por mes' },
+              legend: { position: 'bottom' },
+            },
+            scales: {
+              y: { min: 0, max: 10 },
+            },
+          },
+        });
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="actualizar">5. Actualizar datos en vivo</h2>
+    <p>
+      Guardamos la gráfica en una variable. Después podemos modificar <code>grafica.data</code>
+      y llamar a <code>grafica.update()</code> para que se vuelva a dibujar con animación.
+    </p>
+
+    <div class="playground" data-libs="chartjs" data-alto="400">
+      <textarea data-lang="html">
+        <form id="formulario">
+          <input id="opcion" placeholder="Opción" required>
+          <input id="votos" type="number" min="0" placeholder="Votos" required>
+          <button>Añadir</button>
+        </form>
+
+        <div class="grafica">
+          <canvas id="grafica" role="img" aria-label="Votación de la clase"></canvas>
+        </div>
+      </textarea>
+      <textarea data-lang="css">
+        form { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        #votos { width: 6rem; }
+      </textarea>
+      <textarea data-lang="js">
+        const formulario = document.querySelector('#formulario');
+        const campoOpcion = document.querySelector('#opcion');
+        const campoVotos = document.querySelector('#votos');
+
+        const grafica = new Chart(document.querySelector('#grafica'), {
+          type: 'bar',
+          data: {
+            labels: ['Pizza', 'Tortilla'],
+            datasets: [{ label: 'Votos para la cena de clase', data: [8, 6] }],
+          },
+        });
+
+        formulario.addEventListener('submit', (evento) => {
+          evento.preventDefault();
+
+          grafica.data.labels.push(campoOpcion.value);
+          grafica.data.datasets[0].data.push(Number(campoVotos.value));
+          grafica.update();
+
+          formulario.reset();
+          campoOpcion.focus();
+        });
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="ajax">6. Datos desde un servidor (Ajax)</h2>
+    <p>
+      Lo habitual es que los datos vengan de una API. Pedimos los datos con <code>fetch</code>,
+      los <strong>preparamos</strong> (contar, agrupar…) y después creamos la gráfica.
+      Aquí contamos cuántas tareas de <a href="https://jsonplaceholder.typicode.com/">JSONPlaceholder</a> están completadas.
+    </p>
+
+    <div class="playground" data-libs="chartjs" data-alto="480">
+      <textarea data-lang="html">
+        <p id="estado">Cargando datos...</p>
+        <div class="grafica">
+          <canvas id="grafica" role="img" aria-label="Tareas completadas frente a pendientes"></canvas>
+        </div>
+      </textarea>
+      <textarea data-lang="css">
+        .grafica { max-width: 340px; }
+      </textarea>
+      <textarea data-lang="js">
+        const URL_TAREAS = 'https://jsonplaceholder.typicode.com/todos';
+        const estado = document.querySelector('#estado');
+
+        async function mostrarResumenTareas() {
+          try {
+            const respuesta = await fetch(URL_TAREAS);
+            const tareas = await respuesta.json();
+
+            const completadas = tareas.filter((tarea) => tarea.completed).length;
+            const pendientes = tareas.length - completadas;
+            console.log({ total: tareas.length, completadas, pendientes });
+
+            new Chart(document.querySelector('#grafica'), {
+              type: 'doughnut',
+              data: {
+                labels: ['Completadas', 'Pendientes'],
+                datasets: [{
+                  data: [completadas, pendientes],
+                  backgroundColor: ['#10b981', '#f87171'],
+                }],
+              },
+            });
+
+            estado.textContent = `${tareas.length} tareas en total`;
+          } catch (error) {
+            estado.textContent = 'No se han podido cargar los datos';
+          }
+        }
+
+        mostrarResumenTareas();
+      </textarea>
+    </div>
+
+    <!-- ============================================ -->
+    <h2 id="reto">7. Reto</h2>
+    <div class="reto">
+      <p><strong>Gráfica de notas de la clase</strong></p>
+      <ol>
+        <li>Crea un array de objetos con nombre y nota, por ejemplo <code>{ nombre: 'Alex', nota: 7.5 }</code>.</li>
+        <li>Usa <code>map()</code> para sacar el array de nombres (<code>labels</code>) y el de notas (<code>data</code>).</li>
+        <li>Dibuja una gráfica de barras con el eje Y de 0 a 10.</li>
+        <li>Colorea cada barra según la nota: verde si aprueba y rojo si no (pista: <code>backgroundColor</code> admite un array).</li>
+        <li>Extra: añade un formulario para meter nuevas notas y actualizar la gráfica.</li>
+      </ol>
+    </div>
+
+    <div class="playground" data-libs="chartjs" data-alto="340">
+      <textarea data-lang="html">
+        <div class="grafica">
+          <canvas id="grafica" role="img" aria-label="Notas de la clase"></canvas>
+        </div>
+      </textarea>
+      <textarea data-lang="css">
+        /* Tus estilos */
+      </textarea>
+      <textarea data-lang="js">
+        const NOTAS = [
+          { nombre: 'Alex', nota: 7.5 },
+          { nombre: 'Sam', nota: 4.2 },
+          { nombre: 'Noa', nota: 9 },
+          { nombre: 'Iker', nota: 5.5 },
+          { nombre: 'Lucía', nota: 3.8 },
+        ];
+
+        // ¡A por ello!
+      </textarea>
+    </div>
+
+    <p class="fuentes">Documentación oficial: <a href="https://www.chartjs.org/docs/latest/">chartjs.org/docs</a>
+      · Ejemplos de cada tipo: <a href="https://www.chartjs.org/docs/latest/samples/information.html">chartjs.org/docs/latest/samples</a></p>
+  </main>
+
+  <footer class="pie">
+    <p>Apuntes interactivos de DAW · Librerías JavaScript</p>
+  </footer>
+
+  <script src="js/editor.js"></script>
+</body>
+</html>
